@@ -1,2 +1,11 @@
-# express-starter
-This is a starter project for Express. It was created with the express project generator and then modified to be a module type (uses imports instead of requires, based on this tutorial), and with VSCode launch settings.
+# INFO 441 Final Project Proposal
+By: Sara Duan, Hanna Pan, Ethan Chen, Nicole Ham
+
+# Project Description
+## Who is our target audience?
+blah blah
+
+# Technical Description
+
+## Architecture Overview
+blah blah
