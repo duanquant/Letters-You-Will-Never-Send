@@ -15,4 +15,77 @@ As developers, we want to build this application because we believe in using tec
 
 # Technical Description
 ## Architecture Overview
-blah blah
+tbd blah blah
+
+## Summary Table for User Stories
+Priority | User | Description | Technical Implementation
+|---|---|---|
+P0 | As a user, I want to create an account where the system assigns me an anonymous display name so my identity is protected while my content persists. | Server generates a system-generated anonymous display name and identifier and is stored in a database using MongoDB. | 
+P0 | As a user, I want to write a letter I’ll never send so I can express something privately or anonymously. | Letters sent from client to server are validated and stored in a database with information on its visibility and moderation status. | 
+P0 | As a user, I want to browse public letters by mood or tag so I can find messages I relate to. | Server filters public letters in the database based on the user's criteria. |
+P0 | As a user, I want to view a single letter and read supportive notes attached to it. | Letter content and supportive notes attached to each letter/post are fetched and displayed together. |
+P0 | As a user, I want to leave a short supportive note on a letter so I can respond with care. | Client can add a supportive note to another letter, and the note is stored in a database, linked to the original letter. |
+P1 | As a user, I want to edit or delete my own letter so I can correct or remove it. | Server verifies ownership before allowing users to update or remove the letter. |
+P1 | As a user, I want to report a letter or note that feels unsafe so the space remains supportive. | Clients can report the content and have that content excluded from future queries. If a post exceeds a certain number of reports, the letter will be removed. Content/letters being moderated will be stored in a database. |
+P2| As a user, I want to be notified when someone replies to my letter. | Server sends close to real-time updates when clients receive notes or respond to their letter. |
+
+## API Endpoints
+Identity
+- POST /api/auth/signup (create account: username + password → system assigns displayName)
+- POST /api/auth/login (authenticate user)
+- GET  /api/auth/me (return current authenticated user, including displayName)
+- POST /api/auth/logout (logout)
+
+Letters
+- GET    /api/letters (retrieve public letters)
+- POST   /api/letters (create a new letter)
+- GET    /api/letters/:id (retrieve a single letter)
+- PATCH  /api/letters/:id (update a letter)
+- DELETE /api/letters/:id (delete a letter)
+
+Supportive Notes
+- GET  /api/letters/:id/notes (retrieve notes for a letter)
+- POST /api/letters/:id/notes (add a supportive note)
+
+Moderation
+- POST /api/reports (report a letter or note)
+- GET  /api/mod/flagged (moderators can retrieve flagged content)
+- PATCH /api/mod/letters/:id/status (update letter moderation status)
+- PATCH /api/mod/notes/:id/status (update note moderation status)
+
+## Appendix: Database Schemas
+User
+- _id: ObjectId
+- username: String (unique)
+- passwordHash: String
+- displayName: String (system-generated, unique)
+- createdAt: Date
+
+Letter
+- _id: ObjectId
+- authorId: ObjectId (ref User)
+- recipientType: String (person, past_self, future_self, unsent)
+- recipientLabel: String (optional label like "my mom", "younger me")
+- title: String
+- body: String
+- tags: [String]
+- visibility: "public" | "private"
+- status: "visible" | "flagged" | "hidden"
+- createdAt: Date
+- updatedAt: Date
+
+Note
+- _id: ObjectId
+- letterId: ObjectId (ref Letter)
+- authorId: ObjectId (ref User)
+- body: String
+- status: "visible" | "flagged" | "hidden"
+- createdAt: Date
+
+Report
+- _id: ObjectId
+- targetType: "letter" | "note"
+- targetId: ObjectId
+- reporterId: ObjectId (ref User)
+- reason: String
+- createdAt: Date
