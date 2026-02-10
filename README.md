@@ -2,7 +2,6 @@
 By: Sara Duan, Hanna Pan, Ethan Chen, Nicole Ham
 
 # Project Description
-----
 ## Who is our target audience?
 This application is meant for people who want to express their thoughts and feelings through written messages when they aren’t comfortable revealing their identity or speaking out loud. It focuses more on the younger demographic of students and young adults who are experiencing stress, emotional turmoil, or transitioning to new beginnings. This platform will allow people to support and advise each other through difficult times, such as losing a loved one, ending a relationship, or even getting through everyday life. It is meant to complement professional health support and therapy by providing a private space that encourages empathy and compassion.
 
@@ -15,6 +14,5 @@ Our audience wants a space where they feel comfortable writing and expressing th
 As developers, we want to build this application because we believe in using technology to enhance, support, and cultivate human connection. Technology is robust and is equally a creative outlet for many individuals across all disciplines and usages. For that reason, we want to explore how we can use software to create a socially safe, creative, and comfortable environment for all users. We plan to incorporate features such as content moderation, supportive user interaction, anonymous posting, and mutual emotional content discovery to foster a warm and reflective experience. Overall, we hope to provide a space where users feel emotionally safe and are willing to be honest about their own emotions. 
 
 # Technical Description
----
 ## Architecture Overview
 blah blah
