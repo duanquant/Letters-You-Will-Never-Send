@@ -18,8 +18,8 @@ As developers, we want to build this application because we believe in using tec
 tbd blah blah
 
 ## Summary Table for User Stories
-Priority | User | Description | Technical Implementation
-|---|---|---|
+| Priority | User | Description | Technical Implementation |
+|:---|:---:|---:|
 P0 | As a user, I want to create an account where the system assigns me an anonymous display name so my identity is protected while my content persists. | Server generates a system-generated anonymous display name and identifier and is stored in a database using MongoDB. | 
 P0 | As a user, I want to write a letter I’ll never send so I can express something privately or anonymously. | Letters sent from client to server are validated and stored in a database with information on its visibility and moderation status. | 
 P0 | As a user, I want to browse public letters by mood or tag so I can find messages I relate to. | Server filters public letters in the database based on the user's criteria. |
@@ -27,7 +27,7 @@ P0 | As a user, I want to view a single letter and read supportive notes attache
 P0 | As a user, I want to leave a short supportive note on a letter so I can respond with care. | Client can add a supportive note to another letter, and the note is stored in a database, linked to the original letter. |
 P1 | As a user, I want to edit or delete my own letter so I can correct or remove it. | Server verifies ownership before allowing users to update or remove the letter. |
 P1 | As a user, I want to report a letter or note that feels unsafe so the space remains supportive. | Clients can report the content and have that content excluded from future queries. If a post exceeds a certain number of reports, the letter will be removed. Content/letters being moderated will be stored in a database. |
-P2| As a user, I want to be notified when someone replies to my letter. | Server sends close to real-time updates when clients receive notes or respond to their letter. |
+P2 | As a user, I want to be notified when someone replies to my letter. | Server sends close to real-time updates when clients receive notes or respond to their letter. |
 
 ## API Endpoints
 Identity
