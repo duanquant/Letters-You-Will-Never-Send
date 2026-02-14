@@ -14,12 +14,16 @@ Our audience wants a space where they feel comfortable writing and expressing th
 As developers, we want to build this application because we believe in using technology to enhance, support, and cultivate human connection. Technology is robust and is equally a creative outlet for many individuals across all disciplines and usages. For that reason, we want to explore how we can use software to create a socially safe, creative, and comfortable environment for all users. We plan to incorporate features such as content moderation, supportive user interaction, anonymous posting, and mutual emotional content discovery to foster a warm and reflective experience. Overall, we hope to provide a space where users feel emotionally safe and are willing to be honest about their own emotions. 
 
 # Technical Description
-## Architecture Overview
-tbd blah blah
+
+<!-- ### Architectural Diagram
+![Architectural Diagram](proposal-img/arch-diagram.jpeg) -->
+
+### Data Flow Diagram
+![Data Flow Diagram](proposal-img/data-flow.jpg)
 
 ## Summary Table for User Stories
-| Priority | User       | Description                                                                 | Technical Implementation                                                                                                      |
-|----------|------------|-----------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------|
+| Priority | User | Description | Technical Implementation |
+|---|---|---|:---:|
 | P0| As a user | I want to create an account where the system assigns me an anonymous display name so my identity is protected while my content persists. | Server generates a system-generated anonymous display name and identifier and is stored in a database using **MongoDB**. |
 | P0 | As a user | I want to write a letter I’ll never send so I can express something privately or anonymously. | Letters sent from client to server are validated by the **Express** server and stored in a **MongoDB** database with information on its visibility and moderation status.|
 | P0 | As a user | I want to browse public letters by mood or tag so I can find messages I relate to. | A **REST API** retrieves public letters and the server filters them in the **MongoDB** database based on the user's criteria. |
