@@ -15,8 +15,8 @@ As developers, we want to build this application because we believe in using tec
 
 # Technical Description
 
-<!-- ### Architectural Diagram
-![Architectural Diagram](proposal-img/arch-diagram.jpeg) -->
+### Architectural Diagram
+![Architectural Diagram](proposal-img/arch-diagram.jpg)
 
 ### Data Flow Diagram
 ![Data Flow Diagram](proposal-img/data-flow.jpg)
