@@ -1,13 +1,34 @@
 <html>
 
 <head>
-  <title>Express</title>
+  <title>Letters You'll Never Send</title>
   <link rel="stylesheet" href="/stylesheets/style.css">
 </head>
 
 <body>
-  <h1>Express</h1>
-  <p>Welcome to Express</p>
+  <main>
+    <h1>Letters You'll Never Send</h1>
+
+    <h2> Write a Letter</h2>
+    <form id="letter-form">
+      <label>
+        Title
+        <input id="title" required />
+      </label>
+
+      <label>
+        Body
+        <textarea id="body" rows="10" required></textarea>
+      </label>
+
+      <button type="submit" name="action" value="save">Save</button>
+      <button type="submit" name="action" value="post">Post</button>
+    </form>
+
+    <p id="status"></p>
+
+    <script src="/javascripts/createLetter.js"></script>
+  </main>
 </body>
 
 </html>

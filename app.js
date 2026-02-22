@@ -3,7 +3,8 @@ import path from 'path';
 import cookieParser from 'cookie-parser';
 import logger from 'morgan';
 
-import usersRouter from './routes/users.js';
+import models from './config/database.js';
+import lettersRouter from './routes/letters.js';
 
 import { fileURLToPath } from 'url';
 import { dirname } from 'path';
@@ -19,6 +20,11 @@ app.use(express.urlencoded({ extended: false }));
 app.use(cookieParser());
 app.use(express.static(path.join(__dirname, 'public')));
 
-app.use('/users', usersRouter);
+app.use((req, res, next) => {
+    req.models = models
+    next()
+})
+
+app.use('/api/letters', lettersRouter);
 
 export default app;
