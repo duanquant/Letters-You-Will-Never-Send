@@ -6,4 +6,6 @@ const models = {}
 console.log("connecting to mongodb")
 await mongoose.connect(uri)
 console.log("successfully connected to mongodb!")
+console.log("mongoose models created!")
 
+export default models
