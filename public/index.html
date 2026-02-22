@@ -11,18 +11,24 @@
 
     <h2> Write a Letter</h2>
     <form id="letter-form">
-      <label>
-        Title
-        <input id="title" required />
-      </label>
+      <div class="title-box">
+        <label>
+          Title
+          <input id="title" required />
+        </label>
+      </div>
 
-      <label>
-        Body
-        <textarea id="body" rows="10" required></textarea>
-      </label>
+      <div class="body-box">
+        <label>
+          Body
+          <textarea id="body" rows="10" required></textarea>
+        </label>
+      </div>
 
-      <button type="submit" name="action" value="save">Save</button>
-      <button type="submit" name="action" value="post">Post</button>
+      <div class="button-row">
+        <button type="submit" name="action" value="save">Save</button>
+        <button type="submit" name="action" value="post">Post</button>
+      </div>
     </form>
 
     <p id="status"></p>

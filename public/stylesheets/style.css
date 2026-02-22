@@ -1,8 +1,170 @@
-body {
-  padding: 50px;
-  font: 14px "Lucida Grande", Helvetica, Arial, sans-serif;
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=DM+Mono:wght@300;400&display=swap');
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
-a {
-  color: #00B7FF;
+:root {
+  --base-color: #f5f0e8;
+  --text-color: #1a1714; 
+  --text-color-light: #6b6560;
+  --tan-color: #c4a882;
+  --tan-color-light: #daccbc;
+  --accent-color: #6a362c;
+  --radius: 2px;
+}
+
+html {
+  background-color: var(--base-color);
+  min-height: 100%;
+}
+
+body {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  color: var(--text-color);
+  min-height: 100vh;
+  background-color: var(--base-color);
+}
+
+main {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 80px 32px 120px;
+}
+
+h1 {
+  font-size: 3.5rem;
+  font-weight: 500;
+  font-style: italic;
+  letter-spacing: -0.01em;
+  line-height: 1.1;
+  color: var(--text-color);
+  margin-bottom: 6px;
+}
+
+h1::after {
+  content: '';
+  display: block;
+  width: 48px;
+  height: 1px;
+  background: var(--tan-color);
+  margin-top: 20px;
+  margin-bottom: 56px;
+}
+
+h2 {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.9rem;
+  font-weight: 300;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-color-light);
+  margin-bottom: 28px;
+}
+
+#letter-form {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-family: 'DM Mono', monospace;
+  font-size: 0.75rem;
+  font-weight: 300;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--text-color-light);
+}
+
+input,
+textarea {
+  /* font-family: 'Cormorant Garamond', Georgia, serif; */
+  font-family: 'DM Mono', monospace;
+  font-size: 0.9rem;
+  font-weight: 300;
+  color: var(--text-color);
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid var(--tan-color-light);
+  border-radius: 0;
+  padding: 10px 0 12px;
+  width: 100%;
+  outline: none;
+  transition: border-color 0.25s ease;
+  resize: none;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--septan-coloria);
+  opacity: 0.5;
+}
+
+input:focus,
+textarea:focus {
+  border-bottom-color: var(--tan-color);
+}
+
+textarea {
+  line-height: 1.75;
+  padding-top: 12px;
+}
+
+.button-row {
+  display: flex;
+  gap: 12px;
+  padding-top: 8px;
+}
+
+button {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.62rem;
+  font-weight: 400;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  cursor: pointer;
+  border: 1px solid currentColor;
+  border-radius: var(--radius);
+  padding: 12px 28px;
+  transition: all 0.2s ease;
+  background: transparent;
+}
+
+button[value="save"] {
+  color: var(--text-color-light);
+  border-color: var(--tan-color-light);
+}
+
+button[value="save"]:hover {
+  color: var(--text-color);
+  border-color: var(--tan-color);
+  background: var(--tan-color-light);
+}
+
+button[value="post"] {
+  color: var(--base-color);
+  background: var(--text-color);
+  border-color: var(--text-color);
+}
+
+button[value="post"]:hover {
+  background: var(--accent-color);
+  border-color: var(--accent-color);
+}
+
+#status {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.65rem;
+  font-weight: 300;
+  letter-spacing: 0.1em;
+  color: var(--text-color-light);
+  margin-top: 24px;
+  min-height: 1em;
+  transition: opacity 0.3s ease;
 }
