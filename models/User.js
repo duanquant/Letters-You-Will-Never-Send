@@ -10,7 +10,8 @@ const userSchema = new mongoose.Schema({
     username: {
         type: String,
         required: true,
-        unique: true
+        unique: true,
+        trim: true
     },
     passwordHash: {
         type: String,
@@ -18,10 +19,13 @@ const userSchema = new mongoose.Schema({
     },
     displayName: {
         type: String,
-        required: true
+        required: true,
+        unique: true, 
+        trim: true
     },
     createdAt: {
-        type: Date
+        type: Date,
+        default: Date.now
     },
 });
 
