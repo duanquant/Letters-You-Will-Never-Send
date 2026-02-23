@@ -1,7 +1,3 @@
-// auth routes
-// POST /signup, POST /login, POST /logout, GET /me
-// use authController fcts and auth middleware
-
 import express from 'express';
 import bcrypt from "bcrypt";
 
@@ -105,32 +101,42 @@ router.post('/signup', async (req, res) => {
 
 // POST /login
 router.post('/login', async (req, res) => {
-    const { username, password } = req.body;
+    try {
+        const { username, password } = req.body;
 
-    const user = await req.models.User.findOne({ username });
-    if (!user) {
-        return res.status(400).json({ error: "Invalid credentials" });
-    }
+        const user = await req.models.User.findOne({ username });
+        if (!user) {
+            return res.status(400).json({ error: "Invalid credentials" });
+        }
 
-    const match = await bcrypt.compare(password, user.passwordHash);
-    if (!match) {
-        return res.status(400).json({ error: "Invalid credentials" });
+        const match = await bcrypt.compare(password, user.passwordHash);
+        if (!match) {
+            return res.status(400).json({ error: "Invalid credentials" });
+        }
+        
+        req.session.userId = user._id;
+        
+        res.json({ _id: user._id, displayName: user.displayName });
+    } catch (err) {
+        console.error("Login error:", err);
+        return res.status(500).json({ error: "login failed" });
     }
-    
-    req.session.userId = user._id;
-    
-    res.json({ _id: user._id, displayName: user.displayName });
 });
 
 // POST /logout
 router.post('/logout', async (req, res) => {
-    req.session.destroy(err => {
+    try {
+        req.session.destroy(err => {
         if (err) {
             return res.status(500).json({ error: "Failed to log out" });
         }
         res.clearCookie('connect.sid');
         res.json({ message: "Logged out successfully" });
-    });
+        });
+    } catch (err) {
+        console.error("Logout error:", err);
+        return res.status(500).json({ error: "logout failed" });
+    }
 });
 
 // GET /me
