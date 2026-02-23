@@ -6,6 +6,7 @@ import Letter from '../models/Letter.js';
 
 var router = express.Router();
 
+// Creating a letter
 router.post('/', async (req, res) => {
     try {
         // auth things
@@ -46,5 +47,31 @@ router.post('/', async (req, res) => {
         })
     }
 })
+
+// Getting public letters
+router.get("/", async(req, res, next) => {
+    try {
+        const filter = { visibility: "public", status: "visible" }
+        const letters = await req.models.Letter.find(filter)
+
+        const letterData = letters.map((letter) => ({
+            id: letter._id,
+            authorId: letter.authorId,
+            recipientType: letter.recipientType,
+            recipientLabel: letter.recipientLabel,
+            title: letter.title,
+            body: letter.body,
+            tags: letter.tags,
+            visibility: letter.visibility,
+            status: letter.status,
+            createdAt: letter.createdAt,
+            updatedAt: letter.updatedAt,
+        }))
+
+        return res.json(letterData)
+    } catch (error) {
+        res.status(500).json({"status": "error", "error": error})
+    }
+});
 
 export default router;

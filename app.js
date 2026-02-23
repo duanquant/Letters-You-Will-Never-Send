@@ -5,6 +5,7 @@ import logger from 'morgan';
 
 import models from './config/database.js';
 import lettersRouter from './routes/letters.js';
+import notesRouter from "./routes/notes.js";
 
 import { fileURLToPath } from 'url';
 import { dirname } from 'path';
@@ -26,5 +27,6 @@ app.use((req, res, next) => {
 })
 
 app.use('/api/letters', lettersRouter);
+app.use('/api/notes', notesRouter);
 
 export default app;
