@@ -1,40 +1,56 @@
-import express from 'express';
-import path from 'path';
-import cookieParser from 'cookie-parser';
-import logger from 'morgan';
+import express from "express";
+import path from "path";
+import cookieParser from "cookie-parser";
+import logger from "morgan";
 
-import models from './config/database.js';
-import apiRouter from './routes/api/api.js';
+import session from "express-session";
+import MongoStore from "connect-mongo";
 
-import { fileURLToPath } from 'url';
-import { dirname } from 'path';
+import models from "./config/database.js";
+import apiRouter from "./routes/api/api.js";
 
-import sessions from 'express-session';
-import MongoClient from 'mongodb';
+import { fileURLToPath } from "url";
+import { dirname } from "path";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
 
 var app = express();
 
-app.use(logger('dev'));
+// --- basic middleware ---
+app.use(logger("dev"));
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
 app.use(cookieParser());
-app.use(express.static(path.join(__dirname, 'public')));
 
+app.set("trust proxy", 1);
+
+// --- sessions ---
+app.use(
+  session({
+    secret: process.env.SESSION_SECRET || "dev-insecure-secret",
+    resave: false,
+    saveUninitialized: false,
+    store: MongoStore.create({
+      mongoUrl: process.env.MONGODB_URI,
+    }),
+    cookie: {
+      httpOnly: true,
+      secure: false, // make sure to set as true only when using HTTPS in production
+      sameSite: "lax",
+      maxAge: 1000 * 60 * 60 * 24, // 1 day
+    },
+  })
+);
+
+// --- attach models ---
 app.use((req, res, next) => {
     req.models = models
     next()
 })
 
+// --- static files + API routes ---
+app.use(express.static(path.join(__dirname, 'public')));
 app.use('/api', apiRouter);
-
-app.use(session({ 
-    secret: process.env.SESSION_SECRET, 
-    resave: false, saveUninitialized: false, 
-    store: MongoStore.create({ mongoUrl: process.env.MONGODB_URI }),
-    cookie: { secure: false, httpOnly: true, maxAge: 1000 * 60 * 60 * 24 } 
-}));
 
 export default app;
