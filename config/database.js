@@ -3,7 +3,7 @@ import Letter from "../models/Letter.js";
 import Note from "../models/Note.js";
 import User from "../models/User.js";
 
-const uri = "mongodb+srv://group1_db_user:BJriuYBlVHB2K9pD@letters-youll-never-sen.kxh22za.mongodb.net/?appName=Letters-Youll-Never-Send"
+const uri = process.env.MONGODB_URI;
 
 console.log("connecting to mongodb");
 await mongoose.connect(uri);

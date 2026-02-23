@@ -9,6 +9,9 @@ import apiRouter from './routes/api/api.js';
 import { fileURLToPath } from 'url';
 import { dirname } from 'path';
 
+import sessions from 'express-session';
+import MongoClient from 'mongodb';
+
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
 
@@ -26,5 +29,12 @@ app.use((req, res, next) => {
 })
 
 app.use('/api', apiRouter);
+
+app.use(session({ 
+    secret: process.env.SESSION_SECRET, 
+    resave: false, saveUninitialized: false, 
+    store: MongoStore.create({ mongoUrl: process.env.MONGODB_URI }),
+    cookie: { secure: false, httpOnly: true, maxAge: 1000 * 60 * 60 * 24 } 
+}));
 
 export default app;
