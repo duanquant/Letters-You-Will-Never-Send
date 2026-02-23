@@ -4,8 +4,7 @@ import cookieParser from 'cookie-parser';
 import logger from 'morgan';
 
 import models from './config/database.js';
-import lettersRouter from './routes/letters.js';
-import notesRouter from "./routes/notes.js";
+import apiRouter from './routes/api/api.js';
 
 import { fileURLToPath } from 'url';
 import { dirname } from 'path';
@@ -26,7 +25,6 @@ app.use((req, res, next) => {
     next()
 })
 
-app.use('/api/letters', lettersRouter);
-app.use('/api/notes', notesRouter);
+app.use('/api', apiRouter);
 
 export default app;

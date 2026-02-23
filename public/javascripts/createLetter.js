@@ -4,15 +4,15 @@ const statusMessage = document.getElementById("status")
 letterForm.addEventListener("submit", (e) => {
     e.preventDefault()
 
-    const title = document.getElementById("title").textContent
-    const body = document.getElementById("body").textContent
+    const title = document.getElementById("title").value
+    const body = document.getElementById("body").value
 
     const buttonAction = e.submitter.value
 
     const letter = {
         title: title,
         body: body,
-        visibility: action === "post" ? "public" : "private",
+        visibility: buttonAction === "post" ? "public" : "private",
         recipientType: "unsent",
         recipientLabel: "",
         tags: [],

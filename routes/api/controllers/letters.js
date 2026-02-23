@@ -2,7 +2,6 @@
 // Routes: GET /, POST /, GET /:id, PATCH /:id, DELETE /:id
 // use letterController fcts and auth middleware for protected routes
 import express from 'express';
-import Letter from '../models/Letter.js';
 
 var router = express.Router();
 
