@@ -21,11 +21,11 @@ router.post('/', async (req, res) => {
 
         const letter = new req.models.Letter({
             authorId: null,
-            recipientType: "",
-            recipientLabel: "",
+            recipientType: recipientType || "unsent",
+            recipientLabel: recipientLabel || "",
             title: title,
             body: body,
-            tags: [],
+            tags: tags || [],
             visibility: visibility,
             status: status,
             createdAt: new Date(),
