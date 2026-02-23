@@ -5,6 +5,7 @@ import logger from "morgan";
 
 import session from "express-session";
 import MongoStore from "connect-mongo";
+import 'dotenv/config'
 
 import models from "./config/database.js";
 import apiRouter from "./routes/api/api.js";
