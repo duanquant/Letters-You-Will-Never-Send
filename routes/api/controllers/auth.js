@@ -26,11 +26,17 @@ router.post('/login', async (req, res) => {
     
     req.session.userId = user._id;
     
-    res.json({ _id: user._id, displayName: user.displayName }); 
+    res.json({ _id: user._id, displayName: user.displayName });
 });
 
 router.post('/logout', async (req, res) => {
-
+    req.session.destroy(err => {
+        if (err) {
+            return res.status(500).json({ error: "Failed to log out" });
+        }
+        res.clearCookie('connect.sid');
+        res.json({ message: "Logged out successfully" });
+    });
 });
 
 router.get('/me', async (req, res) => {
