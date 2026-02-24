@@ -1,8 +1,8 @@
-const signinBtn = document.getElementById('signin-btn');
+const signinBtn = document.getElementById('login-btn');
 const signupBtn = document.getElementById('signup-btn');
 const signoutBtn = document.getElementById('signout-btn');
 const authForms = document.getElementById('auth-forms');
-const signinForm = document.getElementById('signin-form');
+const signinForm = document.getElementById('login-form');
 const signupForm = document.getElementById('signup-form');
 
 let currentUser = null;
@@ -10,7 +10,7 @@ let currentUser = null;
 async function checkAuth() {
     try {
         const response = await fetchJSON('/api/auth/me');
-        currentUser = response.user;
+        currentUser = response;
         showLoggedIn();
     } catch (err) {
         currentUser = null;
@@ -46,8 +46,8 @@ signupBtn.addEventListener('click', () => {
 
 signinForm.addEventListener('submit', async (e) => {
     e.preventDefault();
-    const username = document.getElementById('signin-username').value;
-    const password = document.getElementById('signin-password').value;
+    const username = document.getElementById('login-username').value;
+    const password = document.getElementById('login-password').value;
     try {
         await fetchJSON('/api/auth/login', {
             method: 'POST',
@@ -85,7 +85,7 @@ signoutBtn.addEventListener('click', async () => {
     }
 });
 
-document.getElementById('cancel-signin').addEventListener('click', () => {
+document.getElementById('cancel-login').addEventListener('click', () => {
     authForms.style.display = 'none';
     signinForm.reset();
 });
