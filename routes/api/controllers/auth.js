@@ -53,7 +53,6 @@ async function generateUniqueDisplayName(UserModel) {
         if (!exists) return displayName;
     }
 
-    // fallback if extremely unlucky
     return `User${Date.now()}`;
 }
 
@@ -62,7 +61,6 @@ router.post('/signup', async (req, res) => {
     try {
         const { username, password } = req.body;
 
-        // basic validation
         if (!username || !password) {
             return res.status(400).json({ error: "username and password are required" });
         }
@@ -85,12 +83,10 @@ router.post('/signup', async (req, res) => {
             createdAt: new Date(),
         });
         
-        // create session
         req.session.userId = user._id;
 
         return res.status(201).json({ _id: user._id, displayName: user.displayName });
     } catch (err) {
-        // handle rare race conditions on unique fields
         if (err && err.code === 11000) {
             return res.status(409).json({ error: "username or displayName already exists" });
         }
