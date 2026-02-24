@@ -1,13 +1,69 @@
 <html>
 
 <head>
-  <title>Express</title>
+  <title>Letters You'll Never Send</title>
   <link rel="stylesheet" href="/stylesheets/style.css">
+  <script defer src="/javascripts/utils.js"></script>
+  <script defer src="/javascripts/createLetter.js"></script>
+  <script defer src="/javascripts/index.js"></script>
 </head>
 
 <body>
-  <h1>Express</h1>
-  <p>Welcome to Express</p>
+  <p id="errorInfo" style="opacity:0;"></p>
+
+  <header>
+    <div class="auth-buttons">
+      <button id="login-btn">Log In</button>
+      <button id="signup-btn">Sign Up</button>
+      <button id="signout-btn" style="display:none;">Sign Out</button>
+    </div>
+  </header>
+
+  <div id="auth-forms" style="display:none;">
+    <form id="login-form">
+      <h3>Log In</h3>
+      <label>Username: <input id="login-username" required /></label>
+      <label>Password: <input id="login-password" type="password" required /></label>
+      <button type="submit">Log In</button>
+      <button type="button" id="cancel-login">Cancel</button>
+    </form>
+    <form id="signup-form">
+      <h3>Sign Up</h3>
+      <label>Username: <input id="signup-username" required /></label>
+      <label>Password: <input id="signup-password" type="password" required /></label>
+      <button type="submit">Sign Up</button>
+      <button type="button" id="cancel-signup">Cancel</button>
+    </form>
+  </div>
+
+  <main>
+    <h1>Letters You'll Never Send</h1>
+
+    <h2> Write a Letter</h2>
+    <form id="letter-form">
+      <div class="title-box">
+        <label>
+          Title
+          <input id="title" required />
+        </label>
+      </div>
+
+      <div class="body-box">
+        <label>
+          Body
+          <textarea id="body" rows="10" required></textarea>
+        </label>
+      </div>
+
+      <div class="button-row">
+        <button type="submit" name="action" value="save">Save</button>
+        <button type="submit" name="action" value="post">Post</button>
+      </div>
+    </form>
+
+    <p id="status"></p>
+    
+  </main>
 </body>
 
 </html>
