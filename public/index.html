@@ -5,10 +5,36 @@
   <link rel="stylesheet" href="/stylesheets/style.css">
   <script defer src="/javascripts/utils.js"></script>
   <script defer src="/javascripts/createLetter.js"></script>
+  <script defer src="/javascripts/index.js"></script>
 </head>
 
 <body>
   <p id="errorInfo" style="opacity:0;"></p>
+
+  <header>
+    <div class="auth-buttons">
+      <button id="signin-btn">Sign In</button>
+      <button id="signup-btn">Sign Up</button>
+      <button id="signout-btn" style="display:none;">Sign Out</button>
+    </div>
+  </header>
+
+  <div id="auth-forms" style="display:none;">
+    <form id="signin-form">
+      <h3>Sign In</h3>
+      <label>Username: <input id="signin-username" required /></label>
+      <label>Password: <input id="signin-password" type="password" required /></label>
+      <button type="submit">Sign In</button>
+      <button type="button" id="cancel-signin">Cancel</button>
+    </form>
+    <form id="signup-form">
+      <h3>Sign Up</h3>
+      <label>Username: <input id="signup-username" required /></label>
+      <label>Password: <input id="signup-password" type="password" required /></label>
+      <button type="submit">Sign Up</button>
+      <button type="button" id="cancel-signup">Cancel</button>
+    </form>
+  </div>
 
   <main>
     <h1>Letters You'll Never Send</h1>
