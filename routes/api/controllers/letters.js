@@ -8,7 +8,12 @@ var router = express.Router();
 // Creating a letter
 router.post('/', async (req, res) => {
     try {
-        // auth things
+        if (!req.session.isAuthenticated) {
+            return res.status(401).json({
+                status: "error",
+                error: "Unauthorized"
+            });
+        }
 
         const { title, body, visibility, recipientType, recipientLabel, tags, status } = req.body
 
