@@ -8,12 +8,14 @@ var router = express.Router();
 // Creating a letter
 router.post('/', async (req, res) => {
     try {
-        if (!req.session.isAuthenticated) {
+        if (!req.session.userId) {
             return res.status(401).json({
                 status: "error",
                 error: "Unauthorized"
             });
         }
+
+        const authorId = req.session.userId;
 
         const { title, body, visibility, recipientType, recipientLabel, tags, status } = req.body
 
@@ -25,7 +27,7 @@ router.post('/', async (req, res) => {
         }
 
         const letter = new req.models.Letter({
-            authorId: null,
+            authorId: authorId,
             recipientType: recipientType || "unsent",
             recipientLabel: recipientLabel || "",
             title: title,
