@@ -32,7 +32,7 @@ As developers, we want to build this application because we believe in using tec
 | P0 | As a user | I want to leave a short supportive note on a letter so I can respond with care. | Client can add a supportive note to another letter via the **REST API**, and the note is stored in a **MongoDB** database, linked to the original letter. |
 | P1 | As a user | I want to edit or delete my own letter so I can correct or remove it. | Server verifies ownership via **Express middleware** before allowing users to update or remove the letter. |
 | P1 | As a user | I want to report a letter or note that feels unsafe so the space remains supportive. | Clients can report the content via the **REST API** and have that content excluded from future queries. If a post exceeds a certain number of reports, the letter will be removed. Content/letters being moderated will be stored in a database. |
-| P2 | As a user | I want to be notified when someone replies to my letter. | Server sends close to real-time updates via **Websockets** when clients receive notes or respond to their letter. |
+| P3 | As a user | I want to be notified when someone replies to my letter. | Server sends close to real-time updates via **Websockets** when clients receive notes or respond to their letter. |
 
 
 ## API Endpoints
