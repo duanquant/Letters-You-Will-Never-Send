@@ -274,3 +274,32 @@ button[value="post"]:hover {
   min-height: 1em;
   transition: opacity 0.3s ease;
 }
+
+.feed-section {
+  margin-top: 80px;
+}
+
+.feed-header {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.feed-divider {
+  margin-top: 60px;
+}
+
+.feed-subtitle {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.65rem;
+  font-weight: 300;
+  letter-spacing: 0.1em;
+  color: var(--text-color-light);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
