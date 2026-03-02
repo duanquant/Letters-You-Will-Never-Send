@@ -1,6 +1,7 @@
 // letter routes
 // Routes: GET /, POST /, GET /:id, PATCH /:id, DELETE /:id
 // use letterController fcts and auth middleware for protected routes
+// may have to edit schema if we do not implement browse/search feature
 import express from 'express';
 
 var router = express.Router();
