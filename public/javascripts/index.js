@@ -12,9 +12,11 @@ async function checkAuth() {
         const response = await fetchJSON('/api/auth/me');
         currentUser = response;
         showLoggedIn();
+        updateFooter();
     } catch (err) {
         currentUser = null;
         showLoggedOut();
+        updateFooter();
     }
 }
 
@@ -30,6 +32,15 @@ function showLoggedOut() {
     signupBtn.style.display = 'inline-block';
     signoutBtn.style.display = 'none';
     authForms.style.display = 'none';
+}
+
+function updateFooter() {
+    const displayName = document.getElementById('display-name');
+    if (currentUser && currentUser.displayName) {
+        displayName.textContent = `Hi ${currentUser.displayName}!`;
+    } else {
+        displayName.textContent = '';
+    }
 }
 
 signinBtn.addEventListener('click', () => {
