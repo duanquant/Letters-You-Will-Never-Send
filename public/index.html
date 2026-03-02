@@ -24,15 +24,19 @@
       <h3>Log In</h3>
       <label>Username: <input id="login-username" required /></label>
       <label>Password: <input id="login-password" type="password" required /></label>
-      <button type="submit">Log In</button>
-      <button type="button" id="cancel-login">Cancel</button>
+      <div class="auth-button-row">
+        <button type="submit">Log In</button>
+        <button type="button">Cancel</button>
+      </div>
     </form>
     <form id="signup-form">
       <h3>Sign Up</h3>
       <label>Username: <input id="signup-username" required /></label>
       <label>Password: <input id="signup-password" type="password" required /></label>
-      <button type="submit">Sign Up</button>
-      <button type="button" id="cancel-signup">Cancel</button>
+      <div class="auth-button-row">
+        <button type="submit">Sign Up</button>
+        <button type="button">Cancel</button>
+      </div>
     </form>
   </div>
 
@@ -62,6 +66,31 @@
     </form>
 
     <p id="status"></p>
+
+    <!-- for now, we'll leave the public letters feed here, will change around depending on 
+    how we want our web app to look -->
+    <section class="feed-section" id="public-feed">
+      <div class="feed-header">
+        <h2>Public Letters</h2>
+      </div>
+
+      <div class="grid" id="public-letters"></div>
+    </section>
+
+    <section class="feed-section" id="my-area" style="display:none;">
+      <div class="feed-header">
+        <h2>My Posts</h2>
+        <p class="feed-subtitle">Letters you’ve shared publicly.</p>
+      </div>
+
+      <div class="grid" id="my-posts"></div>
+
+      <div class="feed-header" style="margin-top: 42px;">
+        <h2>My Drafts</h2>
+      </div>
+
+      <div class="grid" id="my-drafts"></div>
+    </section>
     
   </main>
 </body>

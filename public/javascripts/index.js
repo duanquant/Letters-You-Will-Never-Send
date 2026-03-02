@@ -95,4 +95,7 @@ document.getElementById('cancel-signup').addEventListener('click', () => {
     signupForm.reset();
 });
 
+// need a load public post, my post, and my draft function
+// and create a separate file for like urlPreviews for letterPreviews instead
+
 checkAuth();
