@@ -12,11 +12,11 @@ async function checkAuth() {
         const response = await fetchJSON('/api/auth/me');
         currentUser = response;
         showLoggedIn();
-        updateFooter();
+        showDisplayName();
     } catch (err) {
         currentUser = null;
         showLoggedOut();
-        updateFooter();
+        showDisplayName();
     }
 }
 
@@ -34,7 +34,7 @@ function showLoggedOut() {
     authForms.style.display = 'none';
 }
 
-function updateFooter() {
+function showDisplayName() {
     const displayName = document.getElementById('display-name');
     if (currentUser && currentUser.displayName) {
         displayName.textContent = `Hi ${currentUser.displayName}!`;
