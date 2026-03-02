@@ -1,5 +1,6 @@
 import mongoose from 'mongoose';
 
+const POST_STATES = ["draft", "posted"];
 const VISIBILITY = ["public", "private"];
 const STATUS = ["visible", "flagged", "hidden"];
 const RECIPIENT_TYPES = ["person", "past_self", "future_self", "unsent"];
@@ -19,11 +20,18 @@ const letterSchema = new mongoose.Schema({
     tags: [String],
     visibility: {
         type: String,
-        enum: VISIBILITY
+        enum: VISIBILITY,
+        default: "public"
     },
     status: {
         type: String,
-        enum: STATUS
+        enum: STATUS,
+        default: "visible"
+    },
+    postState: {
+        type: String,
+        enum: POST_STATES,
+        default: "posted"
     },
     createdAt: Date,
     updatedAt: Date

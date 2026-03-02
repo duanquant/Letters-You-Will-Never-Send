@@ -12,7 +12,7 @@ letterForm.addEventListener("submit", async (e) => {
     const letter = {
         title: title,
         body: body,
-        visibility: buttonAction === "post" ? "public" : "private",
+        action: buttonAction,
         recipientType: "unsent",
         recipientLabel: "",
         tags: [],
@@ -31,7 +31,7 @@ letterForm.addEventListener("submit", async (e) => {
         letterForm.reset();
     } catch (err) {
         console.error(err);
-        statusMessage.textContent = "Error posting letter";
+        statusMessage.textContent = "Error saving/posting letter";
     }
 
 })
