@@ -11,6 +11,59 @@ const myPosts = document.getElementById('my-posts');
 const myDrafts = document.getElementById('my-drafts');
 
 let currentUser = null;
+let currentLetterId = null;
+
+async function loadComments(letterId) {
+    return fetchJSON(`/api/letters/${letterId}/notes`);
+}
+
+async function postComment(letterId, body) {
+    return fetchJSON(`/api/letters/${letterId}/notes`, {
+        method: 'POST',
+        body: { body }
+    });
+}
+
+function openCommentModal(letterId) {
+    currentLetterId = letterId;
+    const modal = document.getElementById('comment-modal');
+    modal.style.display = 'flex';
+    populateComments(letterId);
+    const submit = document.getElementById('comment-submit');
+    const loginMsg = document.getElementById('comment-login-msg');
+    if (currentUser) {
+        submit.style.display = 'inline-block';
+        loginMsg.style.display = 'none';
+    } else {
+        submit.style.display = 'none';
+        loginMsg.style.display = 'block';
+    }
+}
+
+function closeCommentModal() {
+    const modal = document.getElementById('comment-modal');
+    if (modal) {
+        modal.style.display = 'none';
+    }
+}
+
+async function populateComments(letterId) {
+    try {
+        const notes = await loadComments(letterId);
+        const list = document.getElementById('comment-list');
+        if (!notes || notes.length === 0) {
+            list.innerHTML = '<p>No notes yet</p>';
+            return;
+        }
+        list.innerHTML = notes.map(n => {
+            const author = n.author ? escapeHTML(n.author.displayName) : 'Anonymous';
+            const body = escapeHTML(n.body);
+            return `<p><strong>${author}:</strong> ${body}</p>`;
+        }).join('');
+    } catch (err) {
+        console.error('failed to load comments', err);
+    }
+}
 
 async function checkAuth() {
     try {
@@ -84,6 +137,13 @@ function showLetters(letterGrid, letters) {
             </div>
         `;
     }).join('');
+
+    letterGrid.querySelectorAll('.letter-card').forEach(card => {
+        card.addEventListener('click', () => {
+            const id = card.getAttribute('data-id');
+            openCommentModal(id);
+        });
+    });
 }
 
 // note to self: this aint showing for some reason,.,..hmmmmmmmm need to debug
@@ -137,7 +197,6 @@ window.addEventListener("letters:changed", () => {
     refreshFeed();
 });
 
-// ui thingys
 signinBtn.addEventListener('click', () => {
     authForms.style.display = 'block';
     signinForm.style.display = 'block';
@@ -199,6 +258,31 @@ document.getElementById('cancel-login').addEventListener('click', () => {
 document.getElementById('cancel-signup').addEventListener('click', () => {
     authForms.style.display = 'none';
     signupForm.reset();
+});
+
+const modalClose = document.getElementById('comment-modal-close');
+modalClose.addEventListener('click', closeCommentModal);
+const commentSubmit = document.getElementById('comment-submit');
+commentSubmit.addEventListener('click', async () => {
+    if (!currentUser || !currentLetterId) return;
+    const bodyEl = document.getElementById('comment-body');
+    const body = bodyEl.value.trim();
+    if (!body) return;
+    try {
+        await postComment(currentLetterId, body);
+        bodyEl.value = '';
+        populateComments(currentLetterId);
+        window.dispatchEvent(new Event('letters:changed'));
+    } catch (err) {
+        console.error('failed to post comment', err);
+    }
+});
+
+const commentModal = document.getElementById('comment-modal');
+commentModal.addEventListener('click', (e) => {
+    if (e.target === commentModal) {
+        closeCommentModal();
+    }
 });
 
 checkAuth();

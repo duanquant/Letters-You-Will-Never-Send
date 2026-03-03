@@ -7,7 +7,7 @@ import lettersRouter from './controllers/letters.js';
 import notesRouter from './controllers/notes.js';
 
 router.use('/letters', lettersRouter);
-router.use('/notes', notesRouter);
+router.use('/letters/:id/notes', notesRouter);
 router.use('/auth', authRouter);
 
 export default router;

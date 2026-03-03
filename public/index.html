@@ -26,7 +26,7 @@
       <label>Password: <input id="login-password" type="password" required /></label>
       <div class="auth-button-row">
         <button type="submit">Log In</button>
-        <button type="button">Cancel</button>
+        <button type="button" id="cancel-login">Cancel</button>
       </div>
     </form>
     <form id="signup-form">
@@ -35,7 +35,7 @@
       <label>Password: <input id="signup-password" type="password" required /></label>
       <div class="auth-button-row">
         <button type="submit">Sign Up</button>
-        <button type="button">Cancel</button>
+        <button type="button" id="cancel-signup">Cancel</button>
       </div>
     </form>
   </div>
@@ -99,6 +99,17 @@
       <p id="display-name"></p>
     </div>
   </footer>
+
+  <div id="comment-modal" class="modal" style="display: none;">
+    <div class="modal-content">
+      <span class="close" id="comment-modal-close">&times;</span>
+      <h3>Leave a supportive note</h3>
+      <div id="comment-list" style="margin-bottom: 12px;"></div>
+      <p id="comment-login-msg" style="display:none; color: var(--text-color-light); font-size: 0.85rem;">Sign in to leave a note.</p>
+      <textarea id="comment-body" rows="3" placeholder="Write a note..."></textarea>
+      <button id="comment-submit">Post</button>
+    </div>
+  </div>
 </body>
 
 </html>

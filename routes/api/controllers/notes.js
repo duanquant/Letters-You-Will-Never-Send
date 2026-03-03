@@ -1,19 +1,23 @@
-// note routes
-// GET /letters/:id/notes, POST /letters/:id/notes
-// use noteController functions and auth middleware for creating notes
 import express from 'express';
-var router = express.Router();
+var router = express.Router({ mergeParams: true });
 
-// getting notes for given letter
+// Get notes for given letter
 router.get("/", async (req, res, next) => {
     try {
         const letterId = req.params.id
         const notes = await req.models.Note.find({
             letterId: letterId,
             status: "visible"
-        })
+        }).populate('authorId','displayName');
 
-        return res.json(notes)
+        const data = notes.map(n => ({
+            id: n._id,
+            body: n.body,
+            author: n.authorId ? { displayName: n.authorId.displayName } : null,
+            createdAt: n.createdAt,
+        }));
+
+        return res.json(data);
     } catch (error) {
         res.status(500).json({"status": "error", "error": error})
     }
@@ -22,14 +26,14 @@ router.get("/", async (req, res, next) => {
 // Add a note to a given letter
 router.post("/", async (req, res) => {
     try {
-        if (!req.session.isAuthenticated || !req.session.account.userId) {
+        if (!req.session.userId) {
             return res.status(401).json({
                 status: "error",
                 error: "not logged in"
-            })
+            });
         }
 
-        const authorId = req.session.account.userId;
+        const authorId = req.session.userId;
         const letterID = req.params.id;
 
         if (!req.body.body) {
