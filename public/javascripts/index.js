@@ -5,6 +5,11 @@ const authForms = document.getElementById('auth-forms');
 const signinForm = document.getElementById('login-form');
 const signupForm = document.getElementById('signup-form');
 
+const myArea = document.getElementById('my-area');
+const publicLetters = document.getElementById('public-letters');
+const myPosts = document.getElementById('my-posts');
+const myDrafts = document.getElementById('my-drafts');
+
 let currentUser = null;
 
 async function checkAuth() {
@@ -18,6 +23,8 @@ async function checkAuth() {
         showLoggedOut();
         showDisplayName();
     }
+    showDisplayName();
+    refreshFeed();
 }
 
 function showLoggedIn() {
@@ -25,6 +32,10 @@ function showLoggedIn() {
     signupBtn.style.display = 'none';
     signoutBtn.style.display = 'inline-block';
     authForms.style.display = 'none';
+
+    if (myArea) {
+        myArea.style.display = 'block';
+    }
 }
 
 function showLoggedOut() {
@@ -32,6 +43,10 @@ function showLoggedOut() {
     signupBtn.style.display = 'inline-block';
     signoutBtn.style.display = 'none';
     authForms.style.display = 'none';
+
+    if (myArea) {
+        myArea.style.display = 'none';
+    }
 }
 
 function showDisplayName() {
@@ -43,6 +58,86 @@ function showDisplayName() {
     }
 }
 
+function showLetters(letterGrid, letters) {
+    if (!letterGrid) {
+        return;
+    }
+
+    if (!letters || letters.length === 0) {
+        letterGrid.innerHTML = "";
+        return;
+    }
+
+    letterGrid.innerHTML = letters.map((letter) => {
+        const id = escapeHTML(letter.id || letter._id || '');
+        const title = escapeHTML(letter.title || '');
+        const body = escapeHTML(letter.body || '');
+
+        return `
+            <div class="letter-card" data-id="${id}">
+                <div class="letter-thumbnail">
+                    <div>
+                        <div class="letter-title">${title}</div>
+                        <div class="letter-preview">${body}</div>
+                    </div>
+                </div>
+            </div>
+        `;
+    }).join('');
+}
+
+// note to self: this aint showing for some reason,.,..hmmmmmmmm need to debug
+async function loadPublicLetters() {
+    try {
+        const letters = await fetchJSON('/api/letters');
+        showLetters(publicLetters, letters)
+    } catch (err) {
+        console.log(err);
+        showLetters(publicLetters, [])
+    }
+}
+
+async function loadMyPosts() {
+    if (!currentUser) {
+        return;
+    }
+
+    try {
+        const letters = await fetchJSON('/api/letters/myPosts');
+        showLetters(myPosts, letters)
+    } catch (err) {
+        console.log(err);
+        showLetters(myPosts, [])
+    }
+}
+
+async function loadMyDrafts() {
+    if (!currentUser) {
+        return;
+    }
+
+    try {
+        const letters = await fetchJSON('/api/letters/myDrafts');
+        showLetters(myDrafts, letters)
+    } catch (err) {
+        console.log(err);
+        showLetters(myDrafts, [])
+    }
+}
+
+async function refreshFeed() {
+    await loadPublicLetters();
+    if (currentUser) {
+        await loadMyPosts();
+        await loadMyDrafts();
+    }
+}
+
+window.addEventListener("letters:changed", () => {
+    refreshFeed();
+});
+
+// ui thingys
 signinBtn.addEventListener('click', () => {
     authForms.style.display = 'block';
     signinForm.style.display = 'block';
@@ -105,8 +200,5 @@ document.getElementById('cancel-signup').addEventListener('click', () => {
     authForms.style.display = 'none';
     signupForm.reset();
 });
-
-// need a load public post, my post, and my draft function
-// and create a separate file for like urlPreviews for letterPreviews instead
 
 checkAuth();

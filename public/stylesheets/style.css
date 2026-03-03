@@ -290,16 +290,45 @@ button[value="post"]:hover {
   margin-top: 60px;
 }
 
-.feed-subtitle {
-  font-family: 'DM Mono', monospace;
-  font-size: 0.65rem;
-  font-weight: 300;
-  letter-spacing: 0.1em;
-  color: var(--text-color-light);
-}
-
 .grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 16px;
+}
+
+.letter-card {
+  border: 1px solid var(--tan-color-light);
+  border-radius: var(--radius);
+  background: rgba(255, 255, 255, 0.25);
+  overflow: hidden;
+  cursor: pointer;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.letter-card:hover {
+  border-color: var(--tan-color);
+  transform: translateY(-2px);
+}
+
+.letter-thumbnail {
+  aspect-ratio: 1 / 1;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.letter-title {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.letter-preview {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--text-color);
+  overflow: hidden;
+  opacity: 0.9;
 }

@@ -18,13 +18,27 @@ router.post('/', async (req, res) => {
 
         const authorId = req.session.userId;
 
-        const { title, body, visibility, recipientType, recipientLabel, tags, status } = req.body
+        const { title, body, recipientType, recipientLabel, tags, action } = req.body
 
-        if (!title || !body || !visibility) {
+        if (!title || !body) {
             return res.status(400).json({ 
                 status: "error:",
                 error: "Missing required fields"
             });
+        }
+
+        let postState = "posted";
+        let finalVisibility = "public";
+
+        if (action === "save") {
+            postState = "draft";
+            finalVisibility = "private";
+        } else if (action === "post") {
+            postState = "posted";
+            finalVisibility = "public";
+        } else {
+            postState = "posted";
+            finalVisibility = "public";
         }
 
         const letter = new req.models.Letter({
@@ -34,8 +48,9 @@ router.post('/', async (req, res) => {
             title: title,
             body: body,
             tags: tags || [],
-            visibility: visibility,
-            status: status,
+            visibility: finalVisibility,
+            status: "visible",
+            postState,
             createdAt: new Date(),
             updatedAt: new Date()
         })
@@ -58,7 +73,9 @@ router.post('/', async (req, res) => {
 // Getting public letters
 router.get("/", async(req, res, next) => {
     try {
-        const filter = { visibility: "public", status: "visible" }
+        const filter = { visibility: "public", status: "visible", postState: "posted" }
+
+        // sort for UI later?
         const letters = await req.models.Letter.find(filter)
 
         const letterData = letters.map((letter) => ({
@@ -71,6 +88,7 @@ router.get("/", async(req, res, next) => {
             tags: letter.tags,
             visibility: letter.visibility,
             status: letter.status,
+            postState: letter.postState,
             createdAt: letter.createdAt,
             updatedAt: letter.updatedAt,
         }))
@@ -78,6 +96,86 @@ router.get("/", async(req, res, next) => {
         return res.json(letterData)
     } catch (error) {
         res.status(500).json({"status": "error", "error": error})
+    }
+});
+
+// Getting my posted letters
+router.get("/myPosts", async (req, res) => {
+    try {
+        if (!req.session.userId) {
+            return res.status(401).json({
+                status: "error",
+                error: "Unauthorized"
+            });
+        }
+
+        const filter = {
+            authorId: req.session.userId,
+            postState: "posted",
+            status: "visible",
+            visibility: "public",
+        };
+
+        const letters = await req.models.Letter.find(filter);
+
+        const letterData = letters.map((letter) => ({
+            id: letter._id,
+            authorId: letter.authorId,
+            recipientType: letter.recipientType,
+            recipientLabel: letter.recipientLabel,
+            title: letter.title,
+            body: letter.body,
+            tags: letter.tags,
+            visibility: letter.visibility,
+            status: letter.status,
+            postState: letter.postState,
+            createdAt: letter.createdAt,
+            updatedAt: letter.updatedAt
+        }));
+
+        return res.json(letterData);
+    } catch (error) {
+        return res.status(500).json({ status: "error", error });
+    }
+});
+
+// Getting my drafts
+router.get("/myDrafts", async (req, res) => {
+    try {
+        if (!req.session.userId) {
+            return res.status(401).json({
+                status: "error",
+                error: "Unauthorized"
+            });
+        }
+
+        const filter = {
+            authorId: req.session.userId,
+            postState: "draft",
+            status: "visible",
+            visibility: "private",
+        };
+
+        const letters = await req.models.Letter.find(filter);
+
+        const letterData = letters.map((letter) => ({
+            id: letter._id,
+            authorId: letter.authorId,
+            recipientType: letter.recipientType,
+            recipientLabel: letter.recipientLabel,
+            title: letter.title,
+            body: letter.body,
+            tags: letter.tags,
+            visibility: letter.visibility,
+            status: letter.status,
+            postState: letter.postState,
+            createdAt: letter.createdAt,
+            updatedAt: letter.updatedAt,
+        }));
+
+        return res.json(letterData);
+    } catch (error) {
+        return res.status(500).json({ status: "error", error });
     }
 });
 
