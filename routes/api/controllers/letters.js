@@ -99,4 +99,84 @@ router.get("/", async(req, res, next) => {
     }
 });
 
+// Getting my posted letters
+router.get("/myPosts", async (req, res) => {
+    try {
+        if (!req.session.userId) {
+            return res.status(401).json({
+                status: "error",
+                error: "Unauthorized"
+            });
+        }
+
+        const filter = {
+            authorId: req.session.userId,
+            postState: "posted",
+            status: "visible",
+            visibility: "public",
+        };
+
+        const letters = await req.models.Letter.find(filter);
+
+        const letterData = letters.map((letter) => ({
+            id: letter._id,
+            authorId: letter.authorId,
+            recipientType: letter.recipientType,
+            recipientLabel: letter.recipientLabel,
+            title: letter.title,
+            body: letter.body,
+            tags: letter.tags,
+            visibility: letter.visibility,
+            status: letter.status,
+            postState: letter.postState,
+            createdAt: letter.createdAt,
+            updatedAt: letter.updatedAt
+        }));
+
+        return res.json(letterData);
+    } catch (error) {
+        return res.status(500).json({ status: "error", error });
+    }
+});
+
+// Getting my drafts
+router.get("/myDrafts", async (req, res) => {
+    try {
+        if (!req.session.userId) {
+            return res.status(401).json({
+                status: "error",
+                error: "Unauthorized"
+            });
+        }
+
+        const filter = {
+            authorId: req.session.userId,
+            postState: "draft",
+            status: "visible",
+            visibility: "private",
+        };
+
+        const letters = await req.models.Letter.find(filter);
+
+        const letterData = letters.map((letter) => ({
+            id: letter._id,
+            authorId: letter.authorId,
+            recipientType: letter.recipientType,
+            recipientLabel: letter.recipientLabel,
+            title: letter.title,
+            body: letter.body,
+            tags: letter.tags,
+            visibility: letter.visibility,
+            status: letter.status,
+            postState: letter.postState,
+            createdAt: letter.createdAt,
+            updatedAt: letter.updatedAt,
+        }));
+
+        return res.json(letterData);
+    } catch (error) {
+        return res.status(500).json({ status: "error", error });
+    }
+});
+
 export default router;

@@ -15,8 +15,7 @@ letterForm.addEventListener("submit", async (e) => {
         action: buttonAction,
         recipientType: "unsent",
         recipientLabel: "",
-        tags: [],
-        status: "visible",
+        tags: []
     }
 
     // will likely move this to index.js when we decide how we want to display letters
@@ -29,6 +28,7 @@ letterForm.addEventListener("submit", async (e) => {
 
         statusMessage.textContent = buttonAction === "post" ? "Posted!" : "Saved!";
         letterForm.reset();
+        window.dispatchEvent(new Event("letters:changed"));
     } catch (err) {
         console.error(err);
         statusMessage.textContent = "Error saving/posting letter";
