@@ -325,7 +325,7 @@ button[value="post"]:hover {
 }
 
 .letter-preview {
-  font-family: 'DM Mono', monospace;
+  font-family: 'Cormorant Garamond', Georgia, serif;
   font-size: 0.95rem;
   line-height: 1.6;
   color: var(--text-color);
