@@ -38,6 +38,13 @@ async function editLetter(letterId, updates) {
     });
 }
 
+async function deleteNote(letterId, noteId) {
+    return fetchJSON(`/api/letters/${letterId}/notes/delete`, {
+        method: 'DELETE',
+        body: { noteId }
+    });
+}
+
 function openCommentModal(letterId) {
     currentLetterId = letterId;
     const modal = document.getElementById('comment-modal');
@@ -69,11 +76,55 @@ async function populateComments(letterId) {
             list.innerHTML = '<p>No notes yet</p>';
             return;
         }
+
         list.innerHTML = notes.map(n => {
-            const author = n.author ? escapeHTML(n.author.displayName) : 'Anonymous';
-            const body = escapeHTML(n.body);
-            return `<p><strong>${author}:</strong> ${body}</p>`;
+            const id = escapeHTML(n.id || n._id || '');
+            const authorName = n.author ? escapeHTML(n.author.displayName) : 'Anonymous';
+            const body = escapeHTML(n.body || '');
+
+            let isOwner = currentUser && n.authorId && (String(n.authorId) === String(currentUser._id));
+            let buttonsHTML = '';
+            if (isOwner) {
+                buttonsHTML = `
+                    <div class="note-actions">
+                        <button class="note-delete-btn" data-note-id="${id}" type="button">Delete</button>
+                    </div>
+                `
+            }
+            
+            // const isMine = currentUser && n.authorId && (String(n.authorId) === String(currentUser._id));
+
+            // const buttonsHTML = isMine ? `
+            //     <div class="note-actions">
+            //         <button class="note-delete-btn" data-note-id="${id}" type="button">Delete</button>
+            //     </div>
+            // ` : '';
+
+            return `
+                <div class="note" data-note-id="${id}">
+                    <p><strong>${authorName}:</strong> <span class="note-body">${body}</span></p>
+                    ${buttonsHTML}
+                </div>
+            `;
         }).join('');
+
+        list.querySelectorAll('.note-delete-btn').forEach(btn => {
+            btn.addEventListener('click', async (e) => {
+                e.stopPropagation();
+
+                const noteId = btn.getAttribute('data-note-id');
+                const ok = confirm("Delete this note?");
+                if (!ok) return;
+
+                try {
+                    await deleteNote(letterId, noteId);
+                    populateComments(letterId);
+                } catch (err) {
+                    console.error('note delete failed', err);
+                    alert('Delete note failed');
+                }
+            });
+        });
     } catch (err) {
         console.error('failed to load comments', err);
     }
