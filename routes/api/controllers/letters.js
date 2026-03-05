@@ -106,7 +106,7 @@ router.get("/myPosts", async (req, res) => {
             return res.status(401).json({
                 status: "error",
                 error: "Unauthorized"
-            });
+            })
         }
 
         const filter = {
@@ -114,7 +114,7 @@ router.get("/myPosts", async (req, res) => {
             postState: "posted",
             status: "visible",
             visibility: "public",
-        };
+        }
 
         const letters = await req.models.Letter.find(filter);
 
@@ -131,7 +131,7 @@ router.get("/myPosts", async (req, res) => {
             postState: letter.postState,
             createdAt: letter.createdAt,
             updatedAt: letter.updatedAt
-        }));
+        }))
 
         return res.json(letterData);
     } catch (error) {
@@ -146,7 +146,7 @@ router.get("/myDrafts", async (req, res) => {
             return res.status(401).json({
                 status: "error",
                 error: "Unauthorized"
-            });
+            })
         }
 
         const filter = {
@@ -154,9 +154,9 @@ router.get("/myDrafts", async (req, res) => {
             postState: "draft",
             status: "visible",
             visibility: "private",
-        };
+        }
 
-        const letters = await req.models.Letter.find(filter);
+        const letters = await req.models.Letter.find(filter)
 
         const letterData = letters.map((letter) => ({
             id: letter._id,
@@ -171,11 +171,109 @@ router.get("/myDrafts", async (req, res) => {
             postState: letter.postState,
             createdAt: letter.createdAt,
             updatedAt: letter.updatedAt,
-        }));
+        }))
 
-        return res.json(letterData);
+        return res.json(letterData)
     } catch (error) {
-        return res.status(500).json({ status: "error", error });
+        return res.status(500).json({ status: "error", error })
+    }
+});
+
+// Editing a letter
+router.patch("/edit", async (req, res) => {
+    try {
+        if(!req.session.userId) {
+            return res.status(401).json({
+                status: "error",
+                error: "Unauthorized"
+            })
+        }
+
+        const { letterId, title, body, recipientType, recipientLabel, tags } = req.body;
+        if (!letterId) {
+            return res.status(400).json({
+                status: "error",
+                error: "Missing letterId"
+            })
+        }
+
+        const letter = await req.models.Letter.findById(letterId)
+        if (!letter) {
+            return res.status(404).json({
+                status: "error",
+                error: "Letter not found"
+            })
+        }
+        if (String(letter.authorId) !== String(req.session.userId)) {
+            return res.status(403).json({
+                status: "error",
+                error: "Forbidden"
+            })
+        }
+
+        if (title !== undefined) {
+            letter.title = title
+        } 
+        if (body !== undefined) {
+            letter.body = body
+        }
+        if (recipientType !== undefined) {
+            letter.recipientType = recipientType
+        }
+        if (recipientLabel !== undefined) {
+            letter.recipientLabel = recipientLabel
+        }
+        if (tags !== undefined) {
+            letter.tags = tags
+        }
+        letter.updatedAt = new Date();
+        await letter.save();
+
+        return res.json({
+            status: "success"
+        })
+
+    } catch (error) {
+        return res.status(500).json({ status: "error", error })
+    }
+});
+
+// Deleting a letter
+router.delete("/delete", async (req, res) => {
+    try {
+        if (!req.session.userId) {
+            return res.status(401).json({
+                status: "error",
+                error: "Unauthorized"
+            })
+        }
+
+        const { letterId } = req.body;
+        const letter = await req.models.Letter.findById(letterId);
+        if (!letter) {
+            return res.status(404).json({
+                status: "error",
+                error: "Letter not found"
+            })
+        }
+        if (String(letter.authorId) !== String(req.session.userId)) {
+            return res.status(403).json({
+                status: "error",
+                error: "Forbidden"
+            })
+        }
+
+        await req.models.Letter.findByIdAndDelete(letterId);
+
+        return res.json({
+            status: "success"
+        })
+        
+    } catch (error) {
+        return res.status(500).json({
+            status: "error",
+            error
+        })
     }
 });
 

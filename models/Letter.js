@@ -8,15 +8,22 @@ const RECIPIENT_TYPES = ["person", "past_self", "future_self", "unsent"];
 const letterSchema = new mongoose.Schema({
     authorId: {
         type: mongoose.Schema.Types.ObjectId,
-        ref:"User"
+        ref:"User",
+        required: true
     },
     recipientType: {
         type: String,
         enum: RECIPIENT_TYPES
     },
     recipientLabel: String,
-    title: String,
-    body: String,
+    title: {
+        type: String,
+        required: true,
+    },
+    body: {
+        type: String,
+        required: true,
+    },
     tags: [String],
     visibility: {
         type: String,

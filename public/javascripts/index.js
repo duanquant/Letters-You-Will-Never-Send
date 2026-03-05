@@ -24,6 +24,20 @@ async function postComment(letterId, body) {
     });
 }
 
+async function deleteLetter(letterId) {
+    return fetchJSON('/api/letters/delete', {
+        method: 'DELETE',
+        body: { letterId }
+    });
+}
+
+async function editLetter(letterId, updates) {
+    return fetchJSON('/api/letters/edit', {
+        method: 'PATCH',
+        body: { letterId, ...updates }
+    });
+}
+
 function openCommentModal(letterId) {
     currentLetterId = letterId;
     const modal = document.getElementById('comment-modal');
@@ -125,6 +139,17 @@ function showLetters(letterGrid, letters) {
         const id = escapeHTML(letter.id || letter._id || '');
         const title = escapeHTML(letter.title || '');
         const body = escapeHTML(letter.body || '');
+        const isOwner = currentUser && (String(letter.authorId) === String(currentUser._id));
+
+        let buttonsHTML = ''
+        if (isOwner) {
+            buttonsHTML = `
+            <div class="letter-actions">
+                <button class="edit-btn" data-id="${id}" type="button">Edit</button>
+                <button class="delete-btn" data-id="${id}" type="button">Delete</button>
+            </div>
+            `
+        }
 
         return `
             <div class="letter-card" data-id="${id}">
@@ -132,6 +157,7 @@ function showLetters(letterGrid, letters) {
                     <div>
                         <div class="letter-title">${title}</div>
                         <div class="letter-preview">${body}</div>
+                        ${buttonsHTML}
                     </div>
                 </div>
             </div>
@@ -142,6 +168,50 @@ function showLetters(letterGrid, letters) {
         card.addEventListener('click', () => {
             const id = card.getAttribute('data-id');
             openCommentModal(id);
+        });
+    });
+
+    letterGrid.querySelectorAll('.edit-btn').forEach(btn => {
+        btn.addEventListener('click', async (e) => {
+            e.stopPropagation();
+            const id = btn.getAttribute('data-id');
+
+            const newTitle = prompt("New title (leave blank to keep current):");
+            const newBody = prompt("New body (leave blank to keep current):");
+
+            const updates = {};
+            if (newTitle !== null && newTitle !== '') updates.title = newTitle;
+            if (newBody !== null && newBody !== '') updates.body = newBody;
+
+            if (Object.keys(updates).length === 0) {
+                return
+            }
+
+            try {
+                await editLetter(id, updates);
+                window.dispatchEvent(new Event('letters:changed'));
+            } catch (err) {
+                console.error('edit failed', err);
+                alert('Edit failed');
+            }
+        });
+    });
+
+    letterGrid.querySelectorAll('.delete-btn').forEach(btn => {
+        btn.addEventListener('click', async (e) => {
+            e.stopPropagation();
+            const id = btn.getAttribute('data-id');
+
+            const ok = confirm("Delete this letter?");
+            if (!ok) return;
+
+            try {
+                await deleteLetter(id);
+                window.dispatchEvent(new Event('letters:changed'));
+            } catch (err) {
+                console.error('delete failed', err);
+                alert('Delete failed');
+            }
         });
     });
 }

@@ -6,13 +6,18 @@ const STATUS = ["visible", "flagged", "hidden"];
 const noteSchema = new mongoose.Schema({
     letterId: {
         type: mongoose.Schema.Types.ObjectId,
-        ref: "Letter"
+        ref: "Letter",
+        required: true
     },
     authorId: {
         type: mongoose.Schema.Types.ObjectId,
-        ref: "User"
+        ref: "User",
+        required: true
     },
-    body: String,
+    body: {
+        type: String,
+        required: true,
+    },
     status: {
         type: String,
         enum: STATUS
