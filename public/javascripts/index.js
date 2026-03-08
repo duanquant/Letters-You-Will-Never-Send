@@ -169,7 +169,7 @@ function showLoggedOut() {
 function showDisplayName() {
     const displayName = document.getElementById('display-name');
     if (currentUser && currentUser.displayName) {
-        displayName.textContent = `Hi ${currentUser.displayName}!`;
+        displayName.textContent = `Hi, ${currentUser.displayName}!`;
     } else {
         displayName.textContent = '';
     }
