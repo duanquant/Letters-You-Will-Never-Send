@@ -96,17 +96,6 @@
     
   </main>
 
-  <div id="comment" class="modal" style="display: none;">
-    <div class="modal-content">
-      <span class="close" id="comment-close">&times;</span>
-      <h3>Leave a supportive note</h3>
-      <div id="comment-list" style="margin-bottom: 12px;"></div>
-      <p id="comment-login-msg" style="display:none; color: var(--text-color-light); font-size: 0.85rem;">Sign in to leave a note.</p>
-      <textarea id="comment-body" rows="3" placeholder="Write a note..."></textarea>
-      <button id="comment-submit">Post</button>
-    </div>
-  </div>
-
   <div id="edit" class="modal" style="display:none;">
     <div class="modal-content">
       <span class="close" id="edit-close">&times;</span>
@@ -132,6 +121,14 @@
           <button type="button" id="edit-post-btn" value="post">Post</button>
         </div>
       </form>
+
+      <div class="comments-section">
+        <h3>Leave a supportive note</h3>
+        <div id="comment-list" style="margin-bottom: 12px;"></div>
+        <p id="comment-login-msg" style="display:none; color: var(--text-color-light); font-size: 0.85rem;">Sign in to leave a note.</p>
+        <textarea id="comment-body" rows="3" placeholder="Write a note..."></textarea>
+        <button id="comment-submit">Post</button>
+      </div>
 
     </div>
   </div>

@@ -251,8 +251,8 @@ button {
 }
 
 button[value="save"] {
-  color: var(--text-color-light);
-  border-color: var(--tan-color-light);
+  color: var(--text-color);
+  border-color: currentColor;
 }
 
 button[value="save"]:hover {
@@ -376,4 +376,33 @@ button[value="post"]:hover {
   width: min(900px, 90vw);
   max-width: none;
   min-height: 70vh;
+}
+
+.comments-section {
+  margin-top: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+#comment-submit {
+  align-self: flex-start;
+}
+
+.note {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.note-actions {
+  flex-shrink: 0;
+}
+
+.note-delete-btn {
+  font-size: 0.6rem;
+  padding: 4px 8px;
+  border-radius: var(--radius);
 }
