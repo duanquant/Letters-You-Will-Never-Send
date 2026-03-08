@@ -45,6 +45,13 @@ async function deleteNote(letterId, noteId) {
     });
 }
 
+async function publishLetter(letterId) {
+    return fetchJSON('/api/letters/publish', {
+        method: 'PATCH',
+        body: { letterId }
+    });
+}
+
 function openCommentModal(letterId) {
     currentLetterId = letterId;
     const modal = document.getElementById('comment-modal');
@@ -91,14 +98,6 @@ async function populateComments(letterId) {
                     </div>
                 `
             }
-            
-            // const isMine = currentUser && n.authorId && (String(n.authorId) === String(currentUser._id));
-
-            // const buttonsHTML = isMine ? `
-            //     <div class="note-actions">
-            //         <button class="note-delete-btn" data-note-id="${id}" type="button">Delete</button>
-            //     </div>
-            // ` : '';
 
             return `
                 <div class="note" data-note-id="${id}">
@@ -176,7 +175,7 @@ function showDisplayName() {
     }
 }
 
-function showLetters(letterGrid, letters) {
+function showLetters(letterGrid, letters, viewType) {
     if (!letterGrid) {
         return;
     }
@@ -192,14 +191,24 @@ function showLetters(letterGrid, letters) {
         const body = escapeHTML(letter.body || '');
         const isOwner = currentUser && (String(letter.authorId) === String(currentUser._id));
 
-        let buttonsHTML = ''
+        let buttonsHTML = '';
         if (isOwner) {
-            buttonsHTML = `
-            <div class="letter-actions">
-                <button class="edit-btn" data-id="${id}" type="button">Edit</button>
-                <button class="delete-btn" data-id="${id}" type="button">Delete</button>
-            </div>
-            `
+            if (viewType === 'drafts') {
+                buttonsHTML = `
+                    <div class="letter-actions">
+                        <button class="edit-btn" data-id="${id}" type="button">Edit</button>
+                        <button class="post-btn" data-id="${id}" type="button">Post</button>
+                        <button class="delete-btn" data-id="${id}" type="button">Delete</button>
+                    </div>
+                `;
+            } else {
+                buttonsHTML = `
+                    <div class="letter-actions">
+                        <button class="edit-btn" data-id="${id}" type="button">Edit</button>
+                        <button class="delete-btn" data-id="${id}" type="button">Delete</button>
+                    </div>
+                `;
+            }
         }
 
         return `
@@ -222,6 +231,7 @@ function showLetters(letterGrid, letters) {
         });
     });
 
+    // event listener for editing a letter
     letterGrid.querySelectorAll('.edit-btn').forEach(btn => {
         btn.addEventListener('click', async (e) => {
             e.stopPropagation();
@@ -248,6 +258,7 @@ function showLetters(letterGrid, letters) {
         });
     });
 
+    // event listener for deleting letters
     letterGrid.querySelectorAll('.delete-btn').forEach(btn => {
         btn.addEventListener('click', async (e) => {
             e.stopPropagation();
@@ -265,16 +276,35 @@ function showLetters(letterGrid, letters) {
             }
         });
     });
+
+    // event listener for posting draft
+    letterGrid.querySelectorAll('.post-btn').forEach(btn => {
+    btn.addEventListener('click', async (e) => {
+        e.stopPropagation();
+
+        const id = btn.getAttribute('data-id');
+        const ok = confirm("Post this letter publicly?");
+        if (!ok) return;
+
+        try {
+            await publishLetter(id);
+            window.dispatchEvent(new Event('letters:changed'));
+        } catch (err) {
+            console.error('publish failed', err);
+            alert('Post failed');
+        }
+    });
+});
 }
 
 // note to self: this aint showing for some reason,.,..hmmmmmmmm need to debug
 async function loadPublicLetters() {
     try {
         const letters = await fetchJSON('/api/letters');
-        showLetters(publicLetters, letters)
+        showLetters(publicLetters, letters, 'public')
     } catch (err) {
         console.log(err);
-        showLetters(publicLetters, [])
+        showLetters(publicLetters, [], 'public')
     }
 }
 
@@ -285,10 +315,10 @@ async function loadMyPosts() {
 
     try {
         const letters = await fetchJSON('/api/letters/myPosts');
-        showLetters(myPosts, letters)
+        showLetters(myPosts, letters, 'posts')
     } catch (err) {
         console.log(err);
-        showLetters(myPosts, [])
+        showLetters(myPosts, [], 'posts')
     }
 }
 
@@ -299,10 +329,10 @@ async function loadMyDrafts() {
 
     try {
         const letters = await fetchJSON('/api/letters/myDrafts');
-        showLetters(myDrafts, letters)
+        showLetters(myDrafts, letters, 'drafts')
     } catch (err) {
         console.log(err);
-        showLetters(myDrafts, [])
+        showLetters(myDrafts, [], 'drafts')
     }
 }
 

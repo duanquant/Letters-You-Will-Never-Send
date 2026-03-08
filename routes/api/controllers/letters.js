@@ -270,10 +270,54 @@ router.delete("/delete", async (req, res) => {
         })
         
     } catch (error) {
-        return res.status(500).json({
-            status: "error",
-            error
-        })
+        return res.status(500).json({status: "error",error})
+    }
+});
+
+// Publishing a draft letter
+router.patch("/publish", async (req, res) => {
+    try {
+        if (!req.session.userId) {
+            return res.status(401).json({
+                status: "error",
+                error: "Unauthorized"
+            });
+        }
+
+        const { letterId } = req.body;
+        if (!letterId) {
+            return res.status(400).json({
+                status: "error",
+                error: "Missing letterId"
+            });
+        }
+
+        const letter = await req.models.Letter.findById(letterId);
+        if (!letter) {
+            return res.status(404).json({
+                status: "error",
+                error: "Letter not found"
+            });
+        }
+        if (String(letter.authorId) !== String(req.session.userId)) {
+            return res.status(403).json({
+                status: "error",
+                error: "Forbidden"
+            });
+        }
+
+        letter.postState = "posted";
+        letter.visibility = "public";
+        letter.updatedAt = new Date();
+
+        await letter.save();
+
+        return res.json({
+            status: "success"
+        });
+
+    } catch (error) {
+        return res.status(500).json({status: "error", error});
     }
 });
 
