@@ -157,7 +157,15 @@ h1::after {
   height: 1px;
   background: var(--tan-color);
   margin-top: 20px;
-  margin-bottom: 56px;
+  margin-bottom: 20px;
+}
+
+.user-greeting {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 2rem;
+  font-style: italic;
+  color: var(--text-color);
+  margin-bottom: 24px;
 }
 
 h2 {
