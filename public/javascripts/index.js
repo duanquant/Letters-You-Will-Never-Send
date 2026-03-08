@@ -10,8 +10,19 @@ const publicLetters = document.getElementById('public-letters');
 const myPosts = document.getElementById('my-posts');
 const myDrafts = document.getElementById('my-drafts');
 
+const edit = document.getElementById('edit');
+const editClose = document.getElementById('edit-close');
+const editTitleInput = document.getElementById('edit-title');
+const editBodyInput = document.getElementById('edit-body');
+const editSaveBtn = document.getElementById('edit-save-btn');
+const editDeleteBtn = document.getElementById('edit-delete-btn');
+const editPostBtn = document.getElementById('edit-post-btn');
+
 let currentUser = null;
 let currentLetterId = null;
+
+let editingLetterId = null;
+let editingViewType = null;
 
 async function loadComments(letterId) {
     return fetchJSON(`/api/letters/${letterId}/notes`);
@@ -52,10 +63,10 @@ async function publishLetter(letterId) {
     });
 }
 
-function openCommentModal(letterId) {
+function openComment(letterId) {
     currentLetterId = letterId;
-    const modal = document.getElementById('comment-modal');
-    modal.style.display = 'flex';
+    const popUp = document.getElementById('comment');
+    popUp.style.display = 'flex';
     populateComments(letterId);
     const submit = document.getElementById('comment-submit');
     const loginMsg = document.getElementById('comment-login-msg');
@@ -68,10 +79,10 @@ function openCommentModal(letterId) {
     }
 }
 
-function closeCommentModal() {
-    const modal = document.getElementById('comment-modal');
-    if (modal) {
-        modal.style.display = 'none';
+function closeComment() {
+    const popUp = document.getElementById('comment');
+    if (popUp) {
+        popUp.style.display = 'none';
     }
 }
 
@@ -175,6 +186,30 @@ function showDisplayName() {
     }
 }
 
+function openEdit(letter, viewType) {
+    editingLetterId = letter.id || letter._id || null;
+    editingViewType = viewType;
+
+    editTitleInput.value = letter.title || '';
+    editBodyInput.value = letter.body || '';
+
+    if (viewType === 'drafts') {
+        editPostBtn.style.display = 'inline-block';
+    } else {
+        editPostBtn.style.display = 'none';
+    }
+
+    edit.style.display = 'flex';
+}
+
+function closeEdit() {
+    edit.style.display = 'none';
+    editingLetterId = null;
+    editingViewType = null;
+    editTitleInput.value = '';
+    editBodyInput.value = '';
+}
+
 function showLetters(letterGrid, letters, viewType) {
     if (!letterGrid) {
         return;
@@ -193,22 +228,11 @@ function showLetters(letterGrid, letters, viewType) {
 
         let buttonsHTML = '';
         if (isOwner) {
-            if (viewType === 'drafts') {
-                buttonsHTML = `
-                    <div class="letter-actions">
-                        <button class="edit-btn" data-id="${id}" type="button">Edit</button>
-                        <button class="post-btn" data-id="${id}" type="button">Post</button>
-                        <button class="delete-btn" data-id="${id}" type="button">Delete</button>
-                    </div>
-                `;
-            } else {
-                buttonsHTML = `
-                    <div class="letter-actions">
-                        <button class="edit-btn" data-id="${id}" type="button">Edit</button>
-                        <button class="delete-btn" data-id="${id}" type="button">Delete</button>
-                    </div>
-                `;
-            }
+            buttonsHTML = `
+                <div class="letter-actions">
+                    <button class="edit-btn" data-id="${id}" type="button">Edit</button>
+                </div>
+            `;
         }
 
         return `
@@ -226,75 +250,32 @@ function showLetters(letterGrid, letters, viewType) {
 
     letterGrid.querySelectorAll('.letter-card').forEach(card => {
         card.addEventListener('click', () => {
-            const id = card.getAttribute('data-id');
-            openCommentModal(id);
+            if (viewType !== 'drafts') {
+                letterGrid.querySelectorAll('.letter-card').forEach(card => {
+                    card.addEventListener('click', () => {
+                        const id = card.getAttribute('data-id');
+                        openComment(id);
+                    });
+                });
+            }
         });
     });
 
     // event listener for editing a letter
     letterGrid.querySelectorAll('.edit-btn').forEach(btn => {
-        btn.addEventListener('click', async (e) => {
+        btn.addEventListener('click', (e) => {
             e.stopPropagation();
+
             const id = btn.getAttribute('data-id');
+            const letter = letters.find(l => String(l.id || l._id) === String(id));
 
-            const newTitle = prompt("New title (leave blank to keep current):");
-            const newBody = prompt("New body (leave blank to keep current):");
-
-            const updates = {};
-            if (newTitle !== null && newTitle !== '') updates.title = newTitle;
-            if (newBody !== null && newBody !== '') updates.body = newBody;
-
-            if (Object.keys(updates).length === 0) {
-                return
+            if (!letter) {
+                return;
             }
 
-            try {
-                await editLetter(id, updates);
-                window.dispatchEvent(new Event('letters:changed'));
-            } catch (err) {
-                console.error('edit failed', err);
-                alert('Edit failed');
-            }
+            openEdit(letter, viewType);
         });
     });
-
-    // event listener for deleting letters
-    letterGrid.querySelectorAll('.delete-btn').forEach(btn => {
-        btn.addEventListener('click', async (e) => {
-            e.stopPropagation();
-            const id = btn.getAttribute('data-id');
-
-            const ok = confirm("Delete this letter?");
-            if (!ok) return;
-
-            try {
-                await deleteLetter(id);
-                window.dispatchEvent(new Event('letters:changed'));
-            } catch (err) {
-                console.error('delete failed', err);
-                alert('Delete failed');
-            }
-        });
-    });
-
-    // event listener for posting draft
-    letterGrid.querySelectorAll('.post-btn').forEach(btn => {
-    btn.addEventListener('click', async (e) => {
-        e.stopPropagation();
-
-        const id = btn.getAttribute('data-id');
-        const ok = confirm("Post this letter publicly?");
-        if (!ok) return;
-
-        try {
-            await publishLetter(id);
-            window.dispatchEvent(new Event('letters:changed'));
-        } catch (err) {
-            console.error('publish failed', err);
-            alert('Post failed');
-        }
-    });
-});
 }
 
 // note to self: this aint showing for some reason,.,..hmmmmmmmm need to debug
@@ -411,8 +392,8 @@ document.getElementById('cancel-signup').addEventListener('click', () => {
     signupForm.reset();
 });
 
-const modalClose = document.getElementById('comment-modal-close');
-modalClose.addEventListener('click', closeCommentModal);
+const close = document.getElementById('comment-close');
+close.addEventListener('click', closeComment);
 const commentSubmit = document.getElementById('comment-submit');
 commentSubmit.addEventListener('click', async () => {
     if (!currentUser || !currentLetterId) return;
@@ -429,11 +410,87 @@ commentSubmit.addEventListener('click', async () => {
     }
 });
 
-const commentModal = document.getElementById('comment-modal');
-commentModal.addEventListener('click', (e) => {
-    if (e.target === commentModal) {
-        closeCommentModal();
+const comment = document.getElementById('comment');
+comment.addEventListener('click', (e) => {
+    if (e.target === comment) {
+        closeComment();
     }
 });
 
+editClose.addEventListener('click', closeEdit);
+edit.addEventListener('click', (e) => {
+    if (e.target === edit) {
+        closeEdit();
+    }
+});
+
+// edit button
+editSaveBtn.addEventListener('click', async () => {
+    if (!editingLetterId) {
+        return;
+    }
+
+    const title = editTitleInput.value.trim();
+    const body = editBodyInput.value.trim();
+
+    if (!title || !body) {
+        alert('Title and body are required.');
+        return;
+    }
+
+    try {
+        await editLetter(editingLetterId, { title, body });
+        closeEdit();
+        window.dispatchEvent(new Event('letters:changed'));
+    } catch (err) {
+        console.error('save failed', err);
+        alert('Save failed');
+    }
+});
+
+// delete button
+editDeleteBtn.addEventListener('click', async () => {
+    if (!editingLetterId) {
+        return;
+    }
+
+    const ok = confirm('Delete this letter?');
+    if (!ok) {
+        return;
+    }
+
+    try {
+        await deleteLetter(editingLetterId);
+        closeEdit();
+        window.dispatchEvent(new Event('letters:changed'));
+    } catch (err) {
+        console.error('delete failed', err);
+        alert('Delete failed');
+    }
+});
+
+// post button
+editPostBtn.addEventListener('click', async () => {
+    if (!editingLetterId) {
+        return;
+    }
+
+    const title = editTitleInput.value;
+    const body = editBodyInput.value;
+
+    if (!title || !body) {
+        alert('Title and body are required.');
+        return;
+    }
+
+    try {
+        await editLetter(editingLetterId, { title, body });
+        await publishLetter(editingLetterId);
+        closeEdit();
+        window.dispatchEvent(new Event('letters:changed'));
+    } catch (err) {
+        console.error('post failed', err);
+        alert('Post failed');
+    }
+});
 checkAuth();

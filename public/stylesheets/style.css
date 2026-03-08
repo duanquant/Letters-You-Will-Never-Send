@@ -371,3 +371,9 @@ button[value="post"]:hover {
   font-size: 1.2rem;
   cursor: pointer;
 }
+
+#edit .modal-content {
+  width: min(900px, 90vw);
+  max-width: none;
+  min-height: 70vh;
+}

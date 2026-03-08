@@ -96,14 +96,43 @@
     
   </main>
 
-  <div id="comment-modal" class="modal" style="display: none;">
+  <div id="comment" class="modal" style="display: none;">
     <div class="modal-content">
-      <span class="close" id="comment-modal-close">&times;</span>
+      <span class="close" id="comment-close">&times;</span>
       <h3>Leave a supportive note</h3>
       <div id="comment-list" style="margin-bottom: 12px;"></div>
       <p id="comment-login-msg" style="display:none; color: var(--text-color-light); font-size: 0.85rem;">Sign in to leave a note.</p>
       <textarea id="comment-body" rows="3" placeholder="Write a note..."></textarea>
       <button id="comment-submit">Post</button>
+    </div>
+  </div>
+
+  <div id="edit" class="modal" style="display:none;">
+    <div class="modal-content">
+      <span class="close" id="edit-close">&times;</span>
+
+      <form id="edit-letter-form">
+        <div class="title-box">
+          <label>
+            Title
+            <input id="edit-title" required />
+          </label>
+        </div>
+
+        <div class="body-box">
+          <label>
+            Body
+            <textarea id="edit-body" rows="10" required></textarea>
+          </label>
+        </div>
+
+        <div class="button-row">
+          <button type="button" id="edit-save-btn" value="save">Save</button>
+          <button type="button" id="edit-delete-btn">Delete</button>
+          <button type="button" id="edit-post-btn" value="post">Post</button>
+        </div>
+      </form>
+
     </div>
   </div>
 </body>
