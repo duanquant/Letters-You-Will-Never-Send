@@ -302,6 +302,7 @@ button[value="post"]:hover {
   background: rgba(255, 255, 255, 0.25);
   overflow: hidden;
   cursor: pointer;
+  aspect-ratio: 1/1;
   transition: border-color 0.2s ease, transform 0.2s ease;
 }
 
