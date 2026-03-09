@@ -18,7 +18,6 @@ letterForm.addEventListener("submit", async (e) => {
         tags: []
     }
 
-    // will likely move this to index.js when we decide how we want to display letters
     try {
         const response = await fetchJSON("/api/letters", {
             method: "POST",

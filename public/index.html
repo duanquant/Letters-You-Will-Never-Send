@@ -69,8 +69,6 @@
 
     <p id="status"></p>
 
-    <!-- for now, we'll leave the public letters feed here, will change around depending on 
-    how we want our web app to look -->
     <section class="feed-section" id="public-feed">
       <div class="feed-header">
         <h2>Public Letters</h2>
@@ -82,7 +80,6 @@
     <section class="feed-section" id="my-area" style="display:none;">
       <div class="feed-header">
         <h2>My Posts</h2>
-        <p class="feed-subtitle">Letters you’ve shared publicly.</p>
       </div>
 
       <div class="grid" id="my-posts"></div>
@@ -126,7 +123,7 @@
         <h3>Leave a supportive note</h3>
         <div id="comment-list" style="margin-bottom: 12px;"></div>
         <p id="comment-login-msg" style="display:none; color: var(--text-color-light); font-size: 0.85rem;">Sign in to leave a note.</p>
-        <textarea id="comment-body" rows="3" placeholder="Write a note..."></textarea>
+        <textarea id="comment-body" style="font-size: 0.8rem;" rows="3" placeholder="Write a note..."></textarea>
         <button id="comment-submit">Post</button>
       </div>
 
