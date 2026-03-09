@@ -18,6 +18,8 @@ const editSaveBtn = document.getElementById('edit-save-btn');
 const editDeleteBtn = document.getElementById('edit-delete-btn');
 const editPostBtn = document.getElementById('edit-post-btn');
 
+const showComments = document.getElementById('comment-body');
+
 let currentUser = null;
 let currentLetterId = null;
 
@@ -141,6 +143,10 @@ function showLoggedIn() {
     if (myArea) {
         myArea.style.display = 'block';
     }
+
+    if (showComments) {
+        showComments.style.display = 'block';
+    }
 }
 
 function showLoggedOut() {
@@ -151,6 +157,10 @@ function showLoggedOut() {
 
     if (myArea) {
         myArea.style.display = 'none';
+    }
+
+    if (showComments) {
+        showComments.style.display = 'none';
     }
 }
 

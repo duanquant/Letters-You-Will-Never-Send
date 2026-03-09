@@ -178,7 +178,7 @@ h2 {
   margin-bottom: 28px;
 }
 
-#letter-form {
+#letter-form, #edit-letter-form {
   display: flex;
   flex-direction: column;
   gap: 28px;
@@ -396,14 +396,18 @@ button[value="post"]:hover {
 
 .comments-section {
   margin-top: 24px;
+  padding: 18px;
   display: flex;
   flex-direction: column;
   gap: 8px;
+  background: rgba(196, 168, 130, 0.18);
+  border: 1px solid var(--tan-color-light);
+  border-radius: var(--radius);
 }
 
 .comments-section h3 {
   font-family: 'DM Mono', monospace;
-  font-size: 0.75rem;
+  font-size: 0.95rem;
   font-weight: 300;
   letter-spacing: 0.15em;
   text-transform: uppercase;
