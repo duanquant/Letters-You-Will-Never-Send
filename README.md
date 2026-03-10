@@ -52,6 +52,7 @@ Letters
 Supportive Notes
 - GET  /api/letters/:id/notes (retrieve notes for a letter)
 - POST /api/letters/:id/notes (add a supportive note)
+- DELETE /api/letters/:id/notes (delete a supportive note)
 
 Moderation
 - POST /api/reports (report a letter or note)
@@ -77,6 +78,7 @@ Letter
 - tags: [String]
 - visibility: "public" | "private"
 - status: "visible" | "flagged" | "hidden"
+- postState: "draft" | "posted"
 - createdAt: Date
 - updatedAt: Date
 
