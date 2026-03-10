@@ -16,7 +16,13 @@ const editTitleInput = document.getElementById('edit-title');
 const editBodyInput = document.getElementById('edit-body');
 const editSaveBtn = document.getElementById('edit-save-btn');
 const editDeleteBtn = document.getElementById('edit-delete-btn');
+const editStartBtn = document.getElementById('edit-start-btn');
+const editCancelBtn = document.getElementById('edit-cancel-btn');
 const editPostBtn = document.getElementById('edit-post-btn');
+
+let isEditing = false;
+let originalTitle = '';
+let originalBody = '';
 
 const showComments = document.getElementById('comment-body');
 
@@ -173,6 +179,40 @@ function showDisplayName() {
     }
 }
 
+function setEditMode(editing, isOwner) {
+    isEditing = editing;
+
+    if (!isOwner) {
+        editTitleInput.setAttribute('readonly', 'readonly');
+        editBodyInput.setAttribute('readonly', 'readonly');
+
+        editStartBtn.style.display = 'none';
+        editSaveBtn.style.display = 'none';
+        editDeleteBtn.style.display = 'none';
+        editCancelBtn.style.display = 'none';
+
+        return;
+    }
+
+    if (editing) {
+        editTitleInput.removeAttribute('readonly');
+        editBodyInput.removeAttribute('readonly');
+
+        editStartBtn.style.display = 'none';
+        editSaveBtn.style.display = 'inline-block';
+        editDeleteBtn.style.display = 'inline-block';
+        editCancelBtn.style.display = 'inline-block';
+    } else {
+        editTitleInput.setAttribute('readonly', 'readonly');
+        editBodyInput.setAttribute('readonly', 'readonly');
+
+        editStartBtn.style.display = 'inline-block';
+        editSaveBtn.style.display = 'none';
+        editDeleteBtn.style.display = 'none';
+        editCancelBtn.style.display = 'none';
+    }
+}
+
 function openEdit(letter, viewType) {
     editingLetterId = letter.id || letter._id || null;
     editingViewType = viewType;
@@ -183,25 +223,13 @@ function openEdit(letter, viewType) {
     editTitleInput.value = letter.title || '';
     editBodyInput.value = letter.body || '';
 
-    if (isOwner) {
-        editTitleInput.removeAttribute('readonly');
-        editBodyInput.removeAttribute('readonly');
-        editSaveBtn.style.display = 'inline-block';
-        editDeleteBtn.style.display = 'inline-block';
-    } else {
-        editTitleInput.setAttribute('readonly', 'readonly');
-        editBodyInput.setAttribute('readonly', 'readonly');
-        editSaveBtn.style.display = 'none';
-        editDeleteBtn.style.display = 'none';
-    }
+    originalTitle = letter.title || '';
+    originalBody = letter.body || '';
 
-    if (isOwner && (viewType === 'drafts' || viewType === 'posts' || viewType === 'public')) {
+    setEditMode(false, isOwner);
+    if (isOwner && viewType === 'drafts') {
         editPostBtn.style.display = 'inline-block';
-        if (viewType === 'drafts') {
-            editPostBtn.textContent = 'Post';
-        } else {
-            editPostBtn.textContent = 'Edit';
-        }
+        editPostBtn.textContent = 'Post';
     } else {
         editPostBtn.style.display = 'none';
     }
@@ -224,6 +252,9 @@ function closeEdit() {
     edit.style.display = 'none';
     editingLetterId = null;
     editingViewType = null;
+    isEditing = false;
+    originalTitle = '';
+    originalBody = '';
     editTitleInput.value = '';
     editBodyInput.value = '';
 }
@@ -411,8 +442,8 @@ editSaveBtn.addEventListener('click', async () => {
         return;
     }
 
-    const title = editTitleInput.value.trim();
-    const body = editBodyInput.value.trim();
+    const title = editTitleInput.value;
+    const body = editBodyInput.value;
 
     if (!title || !body) {
         alert('Title and body are required.');
@@ -482,4 +513,20 @@ editPostBtn.addEventListener('click', async () => {
         }
     }
 });
+
+editStartBtn.addEventListener('click', () => {
+    if (!editingLetterId || !currentUser) {
+        return;
+    }
+
+    setEditMode(true, true);
+});
+
+editCancelBtn.addEventListener('click', () => {
+    editTitleInput.value = originalTitle;
+    editBodyInput.value = originalBody;
+    setEditMode(false, true);
+});
+
+
 checkAuth();
