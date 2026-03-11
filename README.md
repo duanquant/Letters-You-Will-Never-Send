@@ -1,6 +1,8 @@
 # INFO 441 Final Project Proposal
 By: Sara Duan, Hanna Pan, Ethan Chen, Nicole Ham
 
+Deployed Link: https://final-project-starter-duanquant.onrender.com/
+
 # Project Description
 ## Who is our target audience?
 This application is meant for people who want to express their thoughts and feelings through written messages when they aren’t comfortable revealing their identity or speaking out loud. It focuses more on the younger demographic of students and young adults who are experiencing stress, emotional turmoil, or transitioning to new beginnings. This platform will allow people to support and advise each other through difficult times, such as losing a loved one, ending a relationship, or even getting through everyday life. It is meant to complement professional health support and therapy by providing a private space that encourages empathy and compassion.
